@@ -26,8 +26,8 @@ Python 3.11, OpenCV, MediaPipe, TensorFlow/Keras, NumPy, scikit-learn, Matplotli
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Indian-sign-language-using-OpenCV.git
-cd Indian-sign-language-using-OpenCV
+git clone https://github.com/Shaangupta28/Indian-Sign-Language-Recognition.git
+cd Indian-Sign-Language-Recognition
 ```
 
 Create a virtual environment and install dependencies:
