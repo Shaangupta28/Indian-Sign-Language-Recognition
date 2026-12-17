@@ -18,7 +18,7 @@ MAX_SIGNS        = 1
 COOLDOWN_FRAMES  = 30
 SILENCE_FRAMES   = 30
 MODEL_PATH       = 'isl_model.keras'
-TASK_PATH        = '/Users/yuvrajdhamija/Desktop/CVproject/hand_landmarker.task'
+TASK_PATH        = 'hand_landmarker.task'
 EMOTION_INTERVAL = 10   # run emotion detection every 10 frames (not every frame — too slow)
 
 pygame.mixer.init()

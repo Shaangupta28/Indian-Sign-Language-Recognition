@@ -9,7 +9,7 @@ SEQUENCES = 120
 FRAMES    = 30
 PAUSE_EVERY = 40
 DATA_DIR  = 'ISL_Data'
-MODEL_PATH = '/Users/yuvrajdhamija/Desktop/CVproject/hand_landmarker.task'
+MODEL_PATH = 'hand_landmarker.task'
 
 
 for sign in SIGNS:

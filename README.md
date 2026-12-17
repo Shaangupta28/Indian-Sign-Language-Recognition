@@ -1,140 +1,82 @@
-# ISL Meet — Indian Sign Language Recognition for Video Conferencing
+# ISL Meet — Indian Sign Language Recognition
 
-A real-time Indian Sign Language (ISL) recognition system built with MediaPipe, OpenCV, and LSTM neural networks. Designed to help deaf and hard-of-hearing individuals communicate effectively in video conferencing environments like Google Meet.
+A real-time Indian Sign Language recognition system built using Python, OpenCV, MediaPipe and LSTM neural networks. Recognizes six gestures commonly used in video-conferencing contexts.
 
----
-
-## Overview
-
-This system recognizes 6 ISL gestures commonly used in meeting contexts and displays them as on-screen text in real time. A two-layer LSTM model trained on hand landmark sequences achieves **94.44% test accuracy**.
-
-| Gesture | Meaning |
-|---|---|
-| ✋ Yes | Agreement |
-| 🤚 No | Disagreement |
-| ☝️ Question | I have a question |
-| 🔄 Repeat | Can you repeat that? |
-| 👍 OK | Understood |
-| 🖐️ Wait | Please wait |
-
----
-
-## Pipeline
-
-```
-Webcam → OpenCV → MediaPipe (21 landmarks × xyz = 63 values)
-       → 30-frame sequences → LSTM → Predicted sign + confidence %
-```
-
----
+## Features
+- Recognizes Yes, No, Question, Repeat, OK and Wait.
+- Extracts 21 hand landmarks (63 coordinates) per frame.
+- Uses 30-frame sequences and a two-layer LSTM model.
+- Achieved **94.44% test accuracy**.
+- Includes speech output and emotion detection.
 
 ## Tech Stack
-
-- **MediaPipe** — hand landmark detection
-- **OpenCV** — webcam feed and UI
-- **TensorFlow / Keras** — LSTM model training and inference
-- **NumPy** — landmark data storage (`.npy` format)
-- **Python 3.12**
-
----
+Python 3.11, OpenCV, MediaPipe, TensorFlow/Keras, NumPy, scikit-learn, Matplotlib, DeepFace, gTTS and pygame.
 
 ## Project Structure
-
-```
-ISL-Meet/
-├── collect.py          # Data collection script (MediaPipe + webcam)
-├── train.py            # LSTM model training
-├── test.py             # Real-time inference
-├── isl_model.keras     # Trained model
-├── ISL_Data/           # Dataset (120 sequences × 30 frames per sign)
-│   ├── yes/
-│   ├── no/
-│   ├── question/
-│   ├── repeat/
-│   ├── ok/
-│   └── wait/
-└── hand_landmarker.task  # MediaPipe model file
-```
-
----
+- `data_collection.py` — gesture data collection
+- `train.py` — LSTM model training
+- `test_new.py` — real-time recognition
+- `isl_model.keras` — trained model
+- `hand_landmarker.task` — MediaPipe hand landmark model
+- `ISL_Data/` — gesture dataset
+- `requirements.txt` — dependencies
 
 ## Setup
 
+Clone the repository:
+
 ```bash
-# Clone the repo
-git clone https://github.com/yourusername/ISL-Meet.git
-cd ISL-Meet
-
-# Create a virtual environment (Python 3.12 recommended)
-python3.12 -m venv .venv
-source .venv/bin/activate  # Mac/Linux
-.venv\Scripts\activate     # Windows
-
-# Install dependencies
-pip install mediapipe tensorflow opencv-python numpy scikit-learn matplotlib
+git clone https://github.com/YOUR_USERNAME/Indian-sign-language-using-OpenCV.git
+cd Indian-sign-language-using-OpenCV
 ```
 
-Download the MediaPipe hand landmarker model and place it in the project root:
-```
-https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
-```
+Create a virtual environment and install dependencies:
 
----
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
 ## Usage
 
 **1. Collect data**
+
 ```bash
-python collect.py
-# Set CURRENT_SIGN = 'yes' (or any sign) in the script
-# Press SPACE to start, pauses every 40 clips for next person
+python data_collection.py
 ```
+Change `CURRENT_SIGN` in the script to select the gesture. Uses webcam index 0.
 
 **2. Train the model**
+
 ```bash
 python train.py
-# Trains LSTM on collected data, saves isl_model.keras
 ```
 
-**3. Run real-time detection**
+**3. Run real-time recognition**
+
 ```bash
-python test.py
-# Shows live webcam feed with predicted sign and confidence score
-# Press Q to quit
+python test_new.py
 ```
+Uses webcam index 1. Change the camera index in the script if needed.
 
----
-
-## Model
+## Model Details
 
 | Parameter | Value |
 |---|---|
-| Architecture | 2-layer LSTM |
-| Input shape | (30 frames, 63 landmarks) |
-| Training samples | 576 |
-| Test accuracy | **94.44%** |
-| Optimizer | Adam |
-| Regularization | Dropout (0.2) |
-
----
-
-## Dataset
-
-Collected via webcam using MediaPipe hand landmark extraction. Each sign has 120 sequences of 30 frames recorded by 3 people to ensure variety.
-
-- Total clips: 720 (120 × 6 signs)
-- Features per frame: 63 (21 landmarks × x, y, z)
-- Input shape to LSTM: (30, 63)
-
-
-## References
-
-Wang, Y., Jiang, W., & Li, D. (2025). Sign Language Translator System Using Computer Vision and LSTM Neural Networks. *International Journal of Information Technologies and Systems Approach*, 18(1). https://doi.org/10.4018/ijitsa.388648
-
----
+| Architecture | Two-layer LSTM |
+| Input shape | 30 frames × 63 features |
+| Gestures | 6 |
+| Dataset | 720 sequences |
+| Test accuracy | 94.44% |
 
 ## Team
 
-1. Yuvraj Dhamija(2023UCS1684) - Built as a 6th semester major project at NSUT (Netaji Subhas University of Technology).
+**Yuvraj Dhamija** (2023UCS1684)  
+**Shaan Gupta** (2023UCS1674)
 
-2. Shaan Gupta(2023UCS1674) - Built as a 6th semester major project at NSUT (Netaji Subhas University of Technology).
+Jointly developed as a sixth-semester major project at Netaji Subhas University of Technology (NSUT).
+
+## Reference
+
+Wang, Y., Jiang, W., & Li, D. (2025). *Sign Language Translator System Using Computer Vision and LSTM Neural Networks*. https://doi.org/10.4018/ijitsa.388648
