@@ -72,9 +72,12 @@ Uses webcam index 1. Change the camera index in the script if needed.
 
 ## Team
 
-**Yuvraj Dhamija** (2023UCS1684)  
+**Yuvraj Dhamija** (2023UCS1684)
+
 **Shaan Gupta** (2023UCS1674)
+
 **Shiv Banafar** (2023UCS1639)
+
 
 Jointly developed as a sixth-semester major project at Netaji Subhas University of Technology (NSUT).
 
